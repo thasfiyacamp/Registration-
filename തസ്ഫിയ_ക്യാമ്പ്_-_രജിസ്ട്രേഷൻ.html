@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ml" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>തസ്ഫിയ ക്യാമ്പ് | വിദ്യാർത്ഥി ക്യാമ്പ് രജിസ്ട്രേഷൻ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Malayalam -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&family=Noto+Sans+Malayalam:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'malayalam': ['"Noto Sans Malayalam"', 'sans-serif'],
+                        'display': ['"Manjari"', '"Noto Sans Malayalam"', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            850: '#064e3b',
+                            950: '#022c22',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#d4af37',
+                            600: '#b48a1e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans Malayalam', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Subtle Islamic Geometric Pattern Background */
+        .hero-pattern {
+            background-color: #064e3b;
+            background-image: radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 1px),
+                              radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #ticket-modal-content, #ticket-modal-content * {
+                visibility: visible;
+            }
+            #ticket-modal-content {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                border: 2px solid #064e3b;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-emerald-100 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-emerald-800 text-amber-400 flex items-center justify-center shadow-md">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <span id="nav-title" class="font-display font-bold text-xl text-emerald-900 tracking-wide">തസ്ഫിയ ക്യാമ്പ്</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="openAdminModal()" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-full transition-all border border-slate-200">
+                    <i data-lucide="settings" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">അഡ്മിൻ</span>
+                </button>
+                <a href="#register" class="inline-flex items-center gap-1.5 bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold px-4 py-2 rounded-full transition-all shadow-sm hover:shadow">
+                    <span>രജിസ്റ്റർ ചെയ്യാം</span>
+                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-pattern relative text-white overflow-hidden">
+        <!-- Decorative glowing orbs -->
+        <div class="absolute top-0 right-0 -mt-20 -mr-20 w-80 h-80 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-80 h-80 bg-emerald-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10 text-center">
+            <!-- Eligibility Badge -->
+            <div class="inline-flex items-center gap-2 bg-amber-400/15 border border-amber-400/40 text-amber-300 px-4 py-1.5 rounded-full text-sm font-medium mb-6 backdrop-blur-sm">
+                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                <span id="display-badge">8 മുതൽ 12 വരെയുള്ള വിദ്യാർത്ഥികൾക്ക്</span>
+            </div>
+
+            <!-- Main Heading -->
+            <h1 id="display-title" class="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-tight mb-4 drop-shadow-sm">
+                തസ്ഫിയ <span class="text-amber-400">ക്യാമ്പ്</span>
+            </h1>
+            
+            <p id="display-subtitle" class="text-lg sm:text-xl text-emerald-100 font-medium mb-2">
+                വിദ്യാർത്ഥി ക്യാമ്പ്
+            </p>
+            <p id="display-note" class="text-sm sm:text-base text-emerald-200/90 mb-4">
+                (രജിസ്റ്റർ ചെയ്ത വിദ്യാർത്ഥികൾക്ക് മാത്രം)
+            </p>
+            <!-- Registration Deadline Highlight -->
+            <div class="inline-flex items-center gap-2 bg-red-500/20 border border-red-400/40 text-red-100 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium mb-8 backdrop-blur-sm">
+                <i data-lucide="alarm-clock" class="w-4 h-4 text-amber-300"></i>
+                <span id="display-deadline-text">രജിസ്ട്രേഷൻ അവസാന തീയതി: 27/12/2026 രാവിലെ 10:00 മണി</span>
+            </div>
+
+            <!-- Countdown Timer -->
+            <div class="max-w-lg mx-auto mb-10">
+                <p class="text-xs uppercase tracking-widest text-amber-300/90 font-semibold mb-3">രജിസ്ട്രേഷൻ അവസാനിക്കാൻ ഇനി</p>
+                <div class="grid grid-cols-4 gap-3 sm:gap-4" id="countdown">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 sm:p-4">
+                        <div id="days" class="text-2xl sm:text-3xl font-bold text-white">00</div>
+                        <div class="text-xs text-emerald-200 mt-1">ദിവസം</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 sm:p-4">
+                        <div id="hours" class="text-2xl sm:text-3xl font-bold text-white">00</div>
+                        <div class="text-xs text-emerald-200 mt-1">മണിക്കൂർ</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 sm:p-4">
+                        <div id="minutes" class="text-2xl sm:text-3xl font-bold text-white">00</div>
+                        <div class="text-xs text-emerald-200 mt-1">മിനിറ്റ്</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 sm:p-4">
+                        <div id="seconds" class="text-2xl sm:text-3xl font-bold text-amber-400">00</div>
+                        <div class="text-xs text-emerald-200 mt-1">സെക്കൻഡ്</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Button -->
+            <a href="#register" class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-emerald-950 font-bold text-base sm:text-lg px-8 py-3.5 rounded-2xl shadow-lg shadow-amber-900/30 transition-all transform hover:-translate-y-0.5">
+                <i data-lucide="user-plus" class="w-5 h-5"></i>
+                <span>ഇപ്പോൾ തന്നെ രജിസ്റ്റർ ചെയ്യുക</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Event Details Cards -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20 mb-16">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Date -->
+            <div class="bg-white rounded-2xl p-5 shadow-md shadow-slate-200/60 border border-slate-100 flex items-start gap-4 hover:border-emerald-200 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                    <i data-lucide="calendar" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500 mb-1">തീയതി</p>
+                    <p id="display-date" class="font-bold text-slate-800 text-base">27/12/2026</p>
+                    <p id="display-day" class="text-sm text-emerald-700 font-medium">ഞായർ</p>
+                </div>
+            </div>
+
+            <!-- Time -->
+            <div class="bg-white rounded-2xl p-5 shadow-md shadow-slate-200/60 border border-slate-100 flex items-start gap-4 hover:border-emerald-200 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="clock" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500 mb-1">സമയം</p>
+                    <p id="display-time" class="font-bold text-slate-800 text-base">ഉച്ചക്ക് 2 മണി</p>
+                    <p class="text-sm text-slate-500">കൃത്യസമയത്ത് എത്തിച്ചേരുക</p>
+                </div>
+            </div>
+
+            <!-- Venue -->
+            <div class="bg-white rounded-2xl p-5 shadow-md shadow-slate-200/60 border border-slate-100 flex items-start gap-4 hover:border-emerald-200 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                    <i data-lucide="map-pin" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500 mb-1">സ്ഥലം</p>
+                    <p id="display-venue" class="font-bold text-slate-800 text-sm leading-snug">തെക്കുമല തർബിയതുൽ ഔലാദ് മദ്റസ ഹാൾ</p>
+                </div>
+            </div>
+
+            <!-- Leadership -->
+            <div class="bg-white rounded-2xl p-5 shadow-md shadow-slate-200/60 border border-slate-100 flex items-start gap-4 hover:border-emerald-200 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="user-check" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500 mb-1">നേതൃത്വം</p>
+                    <p id="display-leader" class="font-bold text-slate-800 text-base">ഇർഷാദ് ഫൈസി</p>
+                    <p id="display-leader-role" class="text-sm text-emerald-700 font-medium">മുഖ്യ അതിഥി & സെഷൻ</p>
+                </div>
+            </div>
+
+            <!-- Time -->
+            <div class="bg-white rounded-2xl p-5 shadow-md shadow-slate-200/60 border border-slate-100 flex items-start gap-4 hover:border-emerald-200 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="clock" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500 mb-1">സമയം</p>
+                    <p class="font-bold text-slate-800 text-base">ഉച്ചക്ക് 2 മണി</p>
+                    <p class="text-sm text-slate-500">കൃത്യസമയത്ത് എത്തിച്ചേരുക</p>
+                </div>
+            </div>
+
+            <!-- Venue -->
+            <div class="bg-white rounded-2xl p-5 shadow-md shadow-slate-200/60 border border-slate-100 flex items-start gap-4 hover:border-emerald-200 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                    <i data-lucide="map-pin" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500 mb-1">സ്ഥലം</p>
+                    <p class="font-bold text-slate-800 text-sm leading-snug">തെക്കുമല തർബിയതുൽ ഔലാദ് മദ്റസ ഹാൾ</p>
+                </div>
+            </div>
+
+            <!-- Leadership -->
+            <div class="bg-white rounded-2xl p-5 shadow-md shadow-slate-200/60 border border-slate-100 flex items-start gap-4 hover:border-emerald-200 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="user-check" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500 mb-1">നേതൃത്വം</p>
+                    <p class="font-bold text-slate-800 text-base">ഇർഷാദ് ഫൈസി</p>
+                    <p class="text-sm text-emerald-700 font-medium">മുഖ്യ അതിഥി & സെഷൻ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form Section -->
+    <section id="register" class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-emerald-100 overflow-hidden">
+            <!-- Form Header -->
+            <div class="bg-emerald-900 text-white px-6 sm:px-8 py-6 text-center relative">
+                <div class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500"></div>
+                <h2 id="display-form-title" class="font-display text-2xl sm:text-3xl font-bold mb-1">ക്യാമ്പ് രജിസ്ട്രേഷൻ</h2>
+                <p id="display-form-subtitle" class="text-emerald-200 text-sm">താഴെ കാണുന്ന വിവരങ്ങൾ കൃത്യമായി പൂരിപ്പിക്കുക</p>
+            </div>
+
+            <!-- Error Message Box (hidden by default) -->
+            <div id="form-error" class="hidden mx-6 sm:mx-8 mt-6 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm flex items-center gap-2">
+                <i data-lucide="alert-circle" class="w-5 h-5 shrink-0"></i>
+                <span id="form-error-text">ദയവായി എല്ലാ വിവരങ്ങളും ശരിയായി നൽകുക.</span>
+            </div>
+
+            <!-- Registration Closed Message (shown after deadline) -->
+            <div id="registration-closed-box" class="hidden p-8 text-center">
+                <div class="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="lock" class="w-8 h-8"></i>
+                </div>
+                <h3 class="font-display text-2xl font-bold text-slate-800 mb-2">രജിസ്ട്രേഷൻ സമയം അവസാനിച്ചു</h3>
+                <p class="text-slate-600 text-sm">27/12/2026 രാവിലെ 10:00 മണിയോടെ രജിസ്ട്രേഷൻ പൂർത്തിയായിരിക്കുന്നു.</p>
+            </div>
+
+            <!-- The Form -->
+            <form id="registration-form" class="p-6 sm:p-8 space-y-5" novalidate>
+                <!-- Full Name -->
+                <div>
+                    <label for="fullName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        <span id="label-fullname">വിദ്യാർത്ഥിയുടെ പേര്</span> <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <i data-lucide="user" class="w-5 h-5"></i>
+                        </div>
+                        <input type="text" id="fullName" name="fullName" required
+                            placeholder="നിങ്ങളുടെ പൂർണ്ണ പേര് നൽകുക"
+                            class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 outline-none transition-all text-slate-800 bg-slate-50/50 focus:bg-white">
+                    </div>
+                </div>
+
+                <!-- Class Dropdown (8 to 12 only) -->
+                <div>
+                    <label for="studentClass" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        <span id="label-class">ക്ലാസ് (8 മുതൽ 12 വരെ മാത്രം)</span> <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <i data-lucide="book-open" class="w-5 h-5"></i>
+                        </div>
+                        <select id="studentClass" name="studentClass" required
+                            class="w-full pl-11 pr-10 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 outline-none transition-all text-slate-800 bg-slate-50/50 focus:bg-white appearance-none">
+                            <option value="" disabled selected>ക്ലാസ് തിരഞ്ഞെടുക്കുക</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                            <option value="11">11</option>
+                            <option value="12">12</option>
+                        </select>
+                        <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-500">
+                            <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- School / Madrasa Name -->
+                <div>
+                    <label for="institution" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        <span id="label-institution">സ്ഥാപനത്തിന്റെ / സ്കൂളിന്റെ പേര്</span> <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <i data-lucide="school" class="w-5 h-5"></i>
+                        </div>
+                        <input type="text" id="institution" name="institution" required
+                            placeholder="സ്കൂളിന്റെ അല്ലെങ്കിൽ മദ്റസയുടെ പേര്"
+                            class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 outline-none transition-all text-slate-800 bg-slate-50/50 focus:bg-white">
+                    </div>
+                </div>
+
+                <!-- Phone / WhatsApp Number -->
+                <div>
+                    <label for="phone" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        <span id="label-phone">ഫോൺ / വാട്സ്ആപ്പ് നമ്പർ</span> <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </div>
+                        <input type="tel" id="phone" name="phone" required maxlength="10" pattern="[0-9]{10}"
+                            placeholder="10 അക്ക മൊബൈൽ നമ്പർ"
+                            class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 outline-none transition-all text-slate-800 bg-slate-50/50 focus:bg-white">
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">രക്ഷിതാവിന്റെയോ വിദ്യാർത്ഥിയുടെയോ 10 അക്ക നമ്പർ നൽകുക.</p>
+                </div>
+
+                <!-- Place / Ward -->
+                <div>
+                    <label for="place" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        <span id="label-place">സ്ഥലം / വാർഡ്</span>
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <i data-lucide="home" class="w-5 h-5"></i>
+                        </div>
+                        <input type="text" id="place" name="place"
+                            placeholder="നിങ്ങളുടെ സ്ഥലം / വാർഡ് നൽകുക"
+                            class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 outline-none transition-all text-slate-800 bg-slate-50/50 focus:bg-white">
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-3">
+                    <button type="submit"
+                        class="w-full bg-emerald-800 hover:bg-emerald-900 active:scale-[0.99] text-white font-bold text-lg py-3.5 px-6 rounded-xl shadow-lg shadow-emerald-900/20 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-400"></i>
+                        <span id="label-submit-btn">രജിസ്റ്റർ ചെയ്യുക</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-emerald-950 text-emerald-200/80 py-8 text-center text-sm border-t border-emerald-900">
+        <div class="max-w-5xl mx-auto px-4">
+            <p id="footer-title" class="font-display font-bold text-white text-lg mb-1">തസ്ഫിയ ക്യാമ്പ് - 2026</p>
+            <p id="footer-details">തെക്കുമല തർബിയതുൽ ഔലാദ് മദ്റസ ഹാൾ | നേതൃത്വം: ഇർഷാദ് ഫൈസി</p>
+            <p class="text-xs text-emerald-400/60 mt-4">&copy; 2026 തസ്ഫിയ വിദ്യാർത്ഥി ക്യാമ്പ്. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.</p>
+        </div>
+    </footer>
+
+    <!-- Digital Entry Pass Modal -->
+    <div id="ticket-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-4 overflow-y-auto">
+        <div id="ticket-modal-content" class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden my-8 border-2 border-emerald-800">
+            <div class="bg-emerald-900 text-white px-6 py-5 text-center relative">
+                <div class="w-12 h-12 bg-amber-400 text-emerald-950 rounded-full flex items-center justify-center mx-auto mb-2 shadow-md">
+                    <i data-lucide="check-circle-2" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-display font-bold text-2xl">രജിസ്ട്രേഷൻ വിജയിച്ചു!</h3>
+                <p class="text-emerald-200 text-xs mt-1">നിങ്ങളുടെ ഡിജിറ്റൽ എൻട്രി പാസ്</p>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center">
+                    <p class="text-xs text-slate-500 font-semibold uppercase tracking-wider">രജിസ്ട്രേഷൻ ID</p>
+                    <p id="pass-reg-id" class="text-2xl font-bold text-emerald-900 mt-1">#TSF-0000</p>
+                </div>
+                <div class="space-y-2.5 text-sm">
+                    <div class="flex justify-between border-b border-slate-100 pb-2">
+                        <span class="text-slate-500">പേര്:</span>
+                        <span id="pass-name" class="font-bold text-slate-800 text-right"></span>
+                    </div>
+                    <div class="flex justify-between border-b border-slate-100 pb-2">
+                        <span class="text-slate-500">ക്ലാസ്:</span>
+                        <span id="pass-class" class="font-bold text-slate-800 text-right"></span>
+                    </div>
+                    <div class="flex justify-between border-b border-slate-100 pb-2">
+                        <span class="text-slate-500">ഫോൺ:</span>
+                        <span id="pass-phone" class="font-bold text-slate-800 text-right"></span>
+                    </div>
+                    <div class="flex justify-between border-b border-slate-100 pb-2">
+                        <span class="text-slate-500">തീയതി & സമയം:</span>
+                        <span id="pass-datetime" class="font-semibold text-slate-700 text-right"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">സ്ഥലം:</span>
+                        <span id="pass-venue" class="font-semibold text-slate-700 text-right max-w-[60%]"></span>
+                    </div>
+                </div>
+                <div class="flex gap-3 pt-3 no-print">
+                    <button onclick="window.print()" class="flex-1 bg-amber-400 hover:bg-amber-500 text-emerald-950 font-bold py-2.5 rounded-xl text-sm flex items-center justify-center gap-1.5 transition-colors">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>പ്രിന്റ് / സേവ്</span>
+                    </button>
+                    <button onclick="resetAndCloseModal()" class="flex-1 bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-2.5 rounded-xl text-sm transition-colors">
+                        അടയ്ക്കുക
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Settings / Edit Modal -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden my-8">
+            <div class="bg-emerald-900 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-amber-400"></i>
+                    <h3 class="font-display font-bold text-lg">അഡ്മിൻ പാനൽ (എഡിറ്റ്)</h3>
+                </div>
+                <button onclick="closeAdminModal()" class="text-emerald-200 hover:text-white p-1 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Admin Login View -->
+            <div id="admin-login-view" class="p-6 space-y-4">
+                <p class="text-sm text-slate-600">വിവരങ്ങൾ എഡിറ്റ് ചെയ്യാൻ അഡ്മിൻ യൂസർനെയിമും പാസ്‌വേഡും നൽകുക.</p>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">യൂസർനെയിം</label>
+                    <input type="text" id="admin-username-input" placeholder="യൂസർനെയിം നൽകുക" autocomplete="off"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">പാസ്‌വേഡ്</label>
+                    <input type="password" id="admin-password-input" placeholder="പാസ്‌വേഡ് നൽകുക" autocomplete="off"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 outline-none">
+                </div>
+                <p id="admin-login-error" class="hidden text-xs text-red-600 font-medium">യൂസർനെയിമോ പാസ്‌വേഡോ തെറ്റാണ്. വീണ്ടും ശ്രമിക്കുക.</p>
+                <button onclick="verifyAdminLogin()" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-2.5 rounded-xl transition-colors">
+                    ലോഗിൻ ചെയ്യുക
+                </button>
+            </div>
+
+            <!-- Admin Edit Form View -->
+            <div id="admin-edit-view" class="hidden p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+                <!-- Admin Tabs -->
+                <div class="flex border-b border-slate-200 mb-2">
+                    <button id="tab-settings-btn" onclick="switchAdminTab('settings')" class="flex-1 py-2 text-sm font-bold text-emerald-800 border-b-2 border-emerald-800 transition-colors">
+                        വെബ്സൈറ്റ് എഡിറ്റ്
+                    </button>
+                    <button id="tab-entries-btn" onclick="switchAdminTab('entries')" class="flex-1 py-2 text-sm font-semibold text-slate-500 hover:text-emerald-800 transition-colors">
+                        എൻട്രി ഷീറ്റ് (<span id="entry-count-badge">0</span>)
+                    </button>
+                </div>
+
+                <!-- Settings Tab Content -->
+                <div id="admin-tab-settings" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">ക്യാമ്പ് പേര്</label>
+                        <input type="text" id="edit-title" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">ഉപശീർഷകം (Subtitle)</label>
+                        <input type="text" id="edit-subtitle" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">മുകളിലെ ബാഡ്ജ് (യോഗ്യത)</label>
+                    <input type="text" id="edit-badge" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">പ്രത്യേക കുറിപ്പ്</label>
+                    <input type="text" id="edit-note" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">തീയതി</label>
+                        <input type="text" id="edit-date" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">ദിവസം</label>
+                        <input type="text" id="edit-day" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">ക്യാമ്പ് സമയം</label>
+                        <input type="text" id="edit-time" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">രജിസ്ട്രേഷൻ അവസാന തീയതി (കൗണ്ട്ഡൗൺ)</label>
+                        <input type="datetime-local" id="edit-deadline-iso" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">അവസാന തീയതി അറിയിപ്പ് വാചകം</label>
+                    <input type="text" id="edit-deadline-text" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">സ്ഥലം</label>
+                    <input type="text" id="edit-venue" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">നേതൃത്വം</label>
+                        <input type="text" id="edit-leader" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">പദവി / റോൾ</label>
+                        <input type="text" id="edit-leader-role" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                    </div>
+                </div>
+
+                <!-- Registration Form Edit Section -->
+                <div class="pt-3 border-t border-slate-200 space-y-3">
+                    <h4 class="text-xs font-bold text-emerald-800 uppercase tracking-wider">രജിസ്ട്രേഷൻ ഫോം ക്രമീകരണങ്ങൾ</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">ഫോം തലക്കെട്ട്</label>
+                            <input type="text" id="edit-form-title" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">ഫോം ഉപശീർഷകം</label>
+                            <input type="text" id="edit-form-subtitle" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">പേര് ഫീൽഡ് ലേബൽ</label>
+                            <input type="text" id="edit-label-fullname" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">ക്ലാസ് ഫീൽഡ് ലേബൽ</label>
+                            <input type="text" id="edit-label-class" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">ക്ലാസ് ഓപ്ഷനുകൾ (കോമ ഇട്ട് നൽകുക)</label>
+                        <input type="text" id="edit-class-options" placeholder="8, 9, 10, 11, 12" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">സ്ഥാപനം / സ്കൂൾ ലേബൽ</label>
+                            <input type="text" id="edit-label-institution" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">ഫോൺ നമ്പർ ലേബൽ</label>
+                            <input type="text" id="edit-label-phone" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">സ്ഥലം / വാർഡ് ലേബൽ</label>
+                            <input type="text" id="edit-label-place" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">സബ്മിറ്റ് ബട്ടൺ ടെക്സ്റ്റ്</label>
+                            <input type="text" id="edit-label-submit-btn" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                        </div>
+                    </div>
+                </div>
+                <div class="flex gap-3 pt-3 border-t border-slate-100">
+                    <button onclick="saveAdminChanges()" class="flex-1 bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-2.5 rounded-xl text-sm transition-colors">
+                        സേവ് ചെയ്യുക
+                    </button>
+                    <button onclick="resetToDefaults()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-2.5 rounded-xl text-sm transition-colors">
+                        റീസെറ്റ്
+                    </button>
+                </div>
+                <p class="text-xs text-slate-500 text-center">മാറ്റങ്ങൾ നിങ്ങളുടെ ബ്രൗസറിൽ (LocalStorage) സൂക്ഷിക്കപ്പെടും.</p>
+                </div>
+
+                <!-- Entry Sheet Tab Content -->
+                <div id="admin-tab-entries" class="hidden space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="text-xs font-semibold text-slate-600">രജിസ്റ്റർ ചെയ്ത വിദ്യാർത്ഥികൾ</p>
+                        <button onclick="exportEntriesToCSV()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 transition-colors">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            <span>CSV ഡൗൺലോഡ്</span>
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead class="bg-emerald-50 text-emerald-900">
+                                <tr>
+                                    <th class="p-2.5 border-b border-emerald-100 font-bold">ID</th>
+                                    <th class="p-2.5 border-b border-emerald-100 font-bold">പേര്</th>
+                                    <th class="p-2.5 border-b border-emerald-100 font-bold">ക്ലാസ്</th>
+                                    <th class="p-2.5 border-b border-emerald-100 font-bold">ഫോൺ</th>
+                                    <th class="p-2.5 border-b border-emerald-100 font-bold">സ്ഥാപനം</th>
+                                    <th class="p-2.5 border-b border-emerald-100 font-bold">സ്ഥലം</th>
+                                </tr>
+                            </thead>
+                            <tbody id="entry-sheet-body" class="divide-y divide-slate-100">
+                                <!-- Entries will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Default Site Configuration (Editable by Admin)
+        const DEFAULT_CONFIG = {
+            title: "തസ്ഫിയ ക്യാമ്പ്",
+            subtitle: "വിദ്യാർത്ഥി ക്യാമ്പ്",
+            badge: "8 മുതൽ 12 വരെയുള്ള വിദ്യാർത്ഥികൾക്ക്",
+            note: "(രജിസ്റ്റർ ചെയ്ത വിദ്യാർത്ഥികൾക്ക് മാത്രം)",
+            date: "27/12/2026",
+            day: "ഞായർ",
+            time: "ഉച്ചക്ക് 2 മണി",
+            deadlineIso: "2026-12-27T10:00",
+            deadlineText: "രജിസ്ട്രേഷൻ അവസാന തീയതി: 27/12/2026 രാവിലെ 10:00 മണി",
+            venue: "തെക്കുമല തർബിയതുൽ ഔലാദ് മദ്റസ ഹാൾ",
+            leader: "ഇർഷാദ് ഫൈസി",
+            leaderRole: "മുഖ്യ അതിഥി & സെഷൻ",
+            formTitle: "ക്യാമ്പ് രജിസ്ട്രേഷൻ",
+            formSubtitle: "താഴെ കാണുന്ന വിവരങ്ങൾ കൃത്യമായി പൂരിപ്പിക്കുക",
+            labelFullName: "വിദ്യാർത്ഥിയുടെ പേര്",
+            labelClass: "ക്ലാസ് (8 മുതൽ 12 വരെ മാത്രം)",
+            classOptions: "8, 9, 10, 11, 12",
+            labelInstitution: "സ്ഥാപനത്തിന്റെ / സ്കൂളിന്റെ പേര്",
+            labelPhone: "ഫോൺ / വാട്സ്ആപ്പ് നമ്പർ",
+            labelPlace: "സ്ഥലം / വാർഡ്",
+            labelSubmitBtn: "രജിസ്റ്റർ ചെയ്യുക"
+        };
+
+        let siteConfig = JSON.parse(localStorage.getItem('thasfiya_site_config')) || { ...DEFAULT_CONFIG };
+        let countdownInterval;
+
+        function applyConfigToUI() {
+            document.getElementById('nav-title').textContent = siteConfig.title;
+            document.getElementById('display-title').textContent = siteConfig.title;
+            document.getElementById('display-subtitle').textContent = siteConfig.subtitle;
+            document.getElementById('display-badge').textContent = siteConfig.badge;
+            document.getElementById('display-note').textContent = siteConfig.note;
+            document.getElementById('display-deadline-text').textContent = siteConfig.deadlineText;
+            document.getElementById('display-date').textContent = siteConfig.date;
+            document.getElementById('display-day').textContent = siteConfig.day;
+            document.getElementById('display-time').textContent = siteConfig.time;
+            document.getElementById('display-venue').textContent = siteConfig.venue;
+            document.getElementById('display-leader').textContent = siteConfig.leader;
+            document.getElementById('display-leader-role').textContent = siteConfig.leaderRole;
+            document.getElementById('footer-title').textContent = `${siteConfig.title} - 2026`;
+            document.getElementById('footer-details').textContent = `${siteConfig.venue} | നേതൃത്വം: ${siteConfig.leader}`;
+            const passDatetime = document.getElementById('pass-datetime');
+            if (passDatetime) passDatetime.textContent = `${siteConfig.date} ${siteConfig.day}, ${siteConfig.time}`;
+            const passVenue = document.getElementById('pass-venue');
+            if (passVenue) passVenue.textContent = siteConfig.venue;
+
+            // Update Registration Form Labels & Class Options
+            document.getElementById('display-form-title').textContent = siteConfig.formTitle || DEFAULT_CONFIG.formTitle;
+            document.getElementById('display-form-subtitle').textContent = siteConfig.formSubtitle || DEFAULT_CONFIG.formSubtitle;
+            document.getElementById('label-fullname').textContent = siteConfig.labelFullName || DEFAULT_CONFIG.labelFullName;
+            document.getElementById('label-class').textContent = siteConfig.labelClass || DEFAULT_CONFIG.labelClass;
+            document.getElementById('label-institution').textContent = siteConfig.labelInstitution || DEFAULT_CONFIG.labelInstitution;
+            document.getElementById('label-phone').textContent = siteConfig.labelPhone || DEFAULT_CONFIG.labelPhone;
+            document.getElementById('label-place').textContent = siteConfig.labelPlace || DEFAULT_CONFIG.labelPlace;
+            document.getElementById('label-submit-btn').textContent = siteConfig.labelSubmitBtn || DEFAULT_CONFIG.labelSubmitBtn;
+
+            const classSelect = document.getElementById('studentClass');
+            const optionsList = (siteConfig.classOptions || DEFAULT_CONFIG.classOptions)
+                .split(',')
+                .map(opt => opt.trim())
+                .filter(Boolean);
+            classSelect.innerHTML = '<option value="" disabled selected>ക്ലാസ് തിരഞ്ഞെടുക്കുക</option>';
+            optionsList.forEach(opt => {
+                const optionEl = document.createElement('option');
+                optionEl.value = opt;
+                optionEl.textContent = opt;
+                classSelect.appendChild(optionEl);
+            });
+
+            // Restart Countdown with updated deadline
+            if (countdownInterval) clearInterval(countdownInterval);
+            updateCountdown();
+            countdownInterval = setInterval(updateCountdown, 1000);
+        }
+
+        // Countdown Timer Logic (Target: Registration Deadline 27/12/2026 10:00 AM)
+        function updateCountdown() {
+            const targetDate = new Date(siteConfig.deadlineIso).getTime();
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const formEl = document.getElementById('registration-form');
+            const closedBox = document.getElementById('registration-closed-box');
+            const countdownEl = document.getElementById('countdown');
+
+            if (distance <= 0) {
+                countdownEl.innerHTML = 
+                    '<div class="col-span-4 bg-red-500/20 border border-red-400/50 rounded-2xl p-4 text-red-100 font-bold">രജിസ്ട്രേഷൻ സമയം അവസാനിച്ചു!</div>';
+                formEl.classList.add('hidden');
+                closedBox.classList.remove('hidden');
+                return;
+            }
+
+            formEl.classList.remove('hidden');
+            closedBox.classList.add('hidden');
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            const daysEl = document.getElementById("days");
+            if (!daysEl) return;
+
+            daysEl.innerText = String(days).padStart(2, '0');
+            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+        }
+
+        // Admin Modal Logic
+        const adminModal = document.getElementById('admin-modal');
+        const adminLoginView = document.getElementById('admin-login-view');
+        const adminEditView = document.getElementById('admin-edit-view');
+
+        function openAdminModal() {
+            adminModal.classList.remove('hidden');
+            adminModal.classList.add('flex');
+            adminLoginView.classList.remove('hidden');
+            adminEditView.classList.add('hidden');
+            document.getElementById('admin-username-input').value = '';
+            document.getElementById('admin-password-input').value = '';
+            document.getElementById('admin-login-error').classList.add('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAdminModal() {
+            adminModal.classList.add('hidden');
+            adminModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function verifyAdminLogin() {
+            const username = document.getElementById('admin-username-input').value.trim();
+            const pwd = document.getElementById('admin-password-input').value;
+            if (username === 'admin' && pwd === 'admin123') {
+                adminLoginView.classList.add('hidden');
+                adminEditView.classList.remove('hidden');
+                renderEntrySheet();
+                // Fill inputs with current config
+                document.getElementById('edit-title').value = siteConfig.title;
+                document.getElementById('edit-subtitle').value = siteConfig.subtitle;
+                document.getElementById('edit-badge').value = siteConfig.badge;
+                document.getElementById('edit-note').value = siteConfig.note;
+                document.getElementById('edit-date').value = siteConfig.date;
+                document.getElementById('edit-day').value = siteConfig.day;
+                document.getElementById('edit-time').value = siteConfig.time;
+                document.getElementById('edit-deadline-iso').value = siteConfig.deadlineIso;
+                document.getElementById('edit-deadline-text').value = siteConfig.deadlineText;
+                document.getElementById('edit-venue').value = siteConfig.venue;
+                document.getElementById('edit-leader').value = siteConfig.leader;
+                document.getElementById('edit-leader-role').value = siteConfig.leaderRole;
+                document.getElementById('edit-form-title').value = siteConfig.formTitle || DEFAULT_CONFIG.formTitle;
+                document.getElementById('edit-form-subtitle').value = siteConfig.formSubtitle || DEFAULT_CONFIG.formSubtitle;
+                document.getElementById('edit-label-fullname').value = siteConfig.labelFullName || DEFAULT_CONFIG.labelFullName;
+                document.getElementById('edit-label-class').value = siteConfig.labelClass || DEFAULT_CONFIG.labelClass;
+                document.getElementById('edit-class-options').value = siteConfig.classOptions || DEFAULT_CONFIG.classOptions;
+                document.getElementById('edit-label-institution').value = siteConfig.labelInstitution || DEFAULT_CONFIG.labelInstitution;
+                document.getElementById('edit-label-phone').value = siteConfig.labelPhone || DEFAULT_CONFIG.labelPhone;
+                document.getElementById('edit-label-place').value = siteConfig.labelPlace || DEFAULT_CONFIG.labelPlace;
+                document.getElementById('edit-label-submit-btn').value = siteConfig.labelSubmitBtn || DEFAULT_CONFIG.labelSubmitBtn;
+            } else {
+                document.getElementById('admin-login-error').classList.remove('hidden');
+            }
+        }
+
+        function saveAdminChanges() {
+            siteConfig = {
+                title: document.getElementById('edit-title').value.trim() || DEFAULT_CONFIG.title,
+                subtitle: document.getElementById('edit-subtitle').value.trim() || DEFAULT_CONFIG.subtitle,
+                badge: document.getElementById('edit-badge').value.trim() || DEFAULT_CONFIG.badge,
+                note: document.getElementById('edit-note').value.trim() || DEFAULT_CONFIG.note,
+                date: document.getElementById('edit-date').value.trim() || DEFAULT_CONFIG.date,
+                day: document.getElementById('edit-day').value.trim() || DEFAULT_CONFIG.day,
+                time: document.getElementById('edit-time').value.trim() || DEFAULT_CONFIG.time,
+                deadlineIso: document.getElementById('edit-deadline-iso').value || DEFAULT_CONFIG.deadlineIso,
+                deadlineText: document.getElementById('edit-deadline-text').value.trim() || DEFAULT_CONFIG.deadlineText,
+                venue: document.getElementById('edit-venue').value.trim() || DEFAULT_CONFIG.venue,
+                leader: document.getElementById('edit-leader').value.trim() || DEFAULT_CONFIG.leader,
+                leaderRole: document.getElementById('edit-leader-role').value.trim() || DEFAULT_CONFIG.leaderRole,
+                formTitle: document.getElementById('edit-form-title').value.trim() || DEFAULT_CONFIG.formTitle,
+                formSubtitle: document.getElementById('edit-form-subtitle').value.trim() || DEFAULT_CONFIG.formSubtitle,
+                labelFullName: document.getElementById('edit-label-fullname').value.trim() || DEFAULT_CONFIG.labelFullName,
+                labelClass: document.getElementById('edit-label-class').value.trim() || DEFAULT_CONFIG.labelClass,
+                classOptions: document.getElementById('edit-class-options').value.trim() || DEFAULT_CONFIG.classOptions,
+                labelInstitution: document.getElementById('edit-label-institution').value.trim() || DEFAULT_CONFIG.labelInstitution,
+                labelPhone: document.getElementById('edit-label-phone').value.trim() || DEFAULT_CONFIG.labelPhone,
+                labelPlace: document.getElementById('edit-label-place').value.trim() || DEFAULT_CONFIG.labelPlace,
+                labelSubmitBtn: document.getElementById('edit-label-submit-btn').value.trim() || DEFAULT_CONFIG.labelSubmitBtn
+            };
+            localStorage.setItem('thasfiya_site_config', JSON.stringify(siteConfig));
+            applyConfigToUI();
+            closeAdminModal();
+        }
+
+        function resetToDefaults() {
+            siteConfig = { ...DEFAULT_CONFIG };
+            localStorage.removeItem('thasfiya_site_config');
+            applyConfigToUI();
+            closeAdminModal();
+        }
+
+        // Apply initial config on load
+        applyConfigToUI();
+
+        // Form Validation & Submission
+        const form = document.getElementById('registration-form');
+        const errorBox = document.getElementById('form-error');
+        const errorText = document.getElementById('form-error-text');
+        const modal = document.getElementById('ticket-modal');
+
+        // Restrict phone input to numbers only
+        const phoneInput = document.getElementById('phone');
+        phoneInput.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+
+        function showError(message) {
+            errorText.textContent = message;
+            errorBox.classList.remove('hidden');
+            errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function hideError() {
+            errorBox.classList.add('hidden');
+        }
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            hideError();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const studentClass = document.getElementById('studentClass').value;
+            const institution = document.getElementById('institution').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+
+            if (!fullName) {
+                showError('ദയവായി വിദ്യാർത്ഥിയുടെ പേര് നൽകുക.');
+                return;
+            }
+            if (!studentClass) {
+                showError('ദയവായി ക്ലാസ് (8 മുതൽ 12 വരെ) തിരഞ്ഞെടുക്കുക.');
+                return;
+            }
+            if (!institution) {
+                showError('ദയവായി സ്ഥാപനത്തിന്റെ / സ്കൂളിന്റെ പേര് നൽകുക.');
+                return;
+            }
+            if (!/^[0-9]{10}$/.test(phone)) {
+                showError('ദയവായി ശരിയായ 10 അക്ക ഫോൺ / വാട്സ്ആപ്പ് നമ്പർ നൽകുക.');
+                return;
+            }
+
+            // Generate a unique-looking Registration ID
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            const regId = `#TSF-${randomNum}`;
+            const place = document.getElementById('place').value.trim();
+
+            // Save registration to Entry Sheet (LocalStorage)
+            const entries = JSON.parse(localStorage.getItem('thasfiya_entries')) || [];
+            entries.unshift({
+                id: regId,
+                name: fullName,
+                studentClass: studentClass,
+                institution: institution,
+                phone: phone,
+                place: place || '-',
+                timestamp: new Date().toLocaleString('ml-IN')
+            });
+            localStorage.setItem('thasfiya_entries', JSON.stringify(entries));
+            renderEntrySheet();
+
+            // Populate Digital Pass Modal
+            document.getElementById('pass-reg-id').textContent = regId;
+            document.getElementById('pass-name').textContent = fullName;
+            document.getElementById('pass-class').textContent = `${studentClass}-ാം ക്ലാസ്`;
+            document.getElementById('pass-phone').textContent = phone;
+
+            // Show Modal
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        });
+
+        function resetAndCloseModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+            form.reset();
+            hideError();
+        }
+
+        // Admin Tab Switching & Entry Sheet Functions
+        function switchAdminTab(tab) {
+            const settingsTab = document.getElementById('admin-tab-settings');
+            const entriesTab = document.getElementById('admin-tab-entries');
+            const settingsBtn = document.getElementById('tab-settings-btn');
+            const entriesBtn = document.getElementById('tab-entries-btn');
+
+            if (tab === 'entries') {
+                settingsTab.classList.add('hidden');
+                entriesTab.classList.remove('hidden');
+                entriesBtn.className = 'flex-1 py-2 text-sm font-bold text-emerald-800 border-b-2 border-emerald-800 transition-colors';
+                settingsBtn.className = 'flex-1 py-2 text-sm font-semibold text-slate-500 hover:text-emerald-800 transition-colors';
+                renderEntrySheet();
+            } else {
+                entriesTab.classList.add('hidden');
+                settingsTab.classList.remove('hidden');
+                settingsBtn.className = 'flex-1 py-2 text-sm font-bold text-emerald-800 border-b-2 border-emerald-800 transition-colors';
+                entriesBtn.className = 'flex-1 py-2 text-sm font-semibold text-slate-500 hover:text-emerald-800 transition-colors';
+            }
+        }
+
+        function renderEntrySheet() {
+            const entries = JSON.parse(localStorage.getItem('thasfiya_entries')) || [];
+            const tbody = document.getElementById('entry-sheet-body');
+            const badge = document.getElementById('entry-count-badge');
+            if (badge) badge.textContent = entries.length;
+            if (!tbody) return;
+
+            if (entries.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-slate-500">ഇതുവരെ ആരും രജിസ്റ്റർ ചെയ്തിട്ടില്ല.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = entries.map(e => `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-2.5 font-semibold text-emerald-800 whitespace-nowrap">${e.id}</td>
+                    <td class="p-2.5 font-medium text-slate-800 whitespace-nowrap">${e.name}</td>
+                    <td class="p-2.5 text-slate-700">${e.studentClass}</td>
+                    <td class="p-2.5 text-slate-700 whitespace-nowrap">${e.phone}</td>
+                    <td class="p-2.5 text-slate-700">${e.institution}</td>
+                    <td class="p-2.5 text-slate-700">${e.place}</td>
+                </tr>
+            `).join('');
+        }
+
+        function exportEntriesToCSV() {
+            const entries = JSON.parse(localStorage.getItem('thasfiya_entries')) || [];
+            if (entries.length === 0) return;
+
+            const headers = ['ID', 'Name', 'Class', 'Phone', 'Institution', 'Place', 'Time'];
+            const rows = entries.map(e => [
+                e.id, e.name, e.studentClass, e.phone, e.institution, e.place, e.timestamp
+            ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'thasfiya_camp_entries.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Initial entry count update
+        renderEntrySheet();
+    </script>
+</body>
+</html>
